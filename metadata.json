@@ -1,0 +1,6 @@
+{
+  "name": "ONLYCFC",
+  "description": "Everything Chelsea. All in one place. Independent Chelsea FC fan platform with match tracking, squad hub, transfer centre, standings, and fan community.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

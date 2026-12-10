@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONLYCFC — Account &amp; Data Deletion</title>
+  <style>
+    :root {
+      --bg: #080B10;
+      --surface: #141A23;
+      --border: #26303D;
+      --accent: #1677FF;
+      --text: #F5F7FA;
+      --muted: #8993A3;
+      --danger: #E34D59;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main { max-width: 780px; margin: 0 auto; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin: 0 0 10px; font-size: 18px; }
+    p, li { color: #CBD3DF; margin: 0 0 10px; }
+    ol, ul { padding-left: 20px; }
+    a { color: var(--accent); }
+    .meta { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>ONLYCFC Account &amp; Data Deletion</h1>
+      <p class="meta">App: ONLYCFC (<code>com.aistudio.onlycfc.kxrmpz</code>) &bull; Support: <a href="mailto:support@onlycfc.app">support@onlycfc.app</a></p>
+      <p>Supporters who signed in with Google can permanently delete their ONLYCFC account and personal Firestore records directly inside the app or via email request.</p>
+    </div>
+
+    <div class="card">
+      <h2>Option 1: Delete Immediately Inside the ONLYCFC App (Recommended)</h2>
+      <ol>
+        <li>Open <strong>ONLYCFC</strong> on your Android device while signed in.</li>
+        <li>Tap the <strong>More</strong> tab in the bottom navigation bar.</li>
+        <li>Scroll to the bottom and tap <strong>Delete Account &amp; Data</strong>.</li>
+        <li>Tap <strong>Delete Permanently</strong> and confirm Google re-authentication if prompted.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Option 2: Request Deletion via Email</h2>
+      <p>If you no longer have access to the app, send an email from the Google account address linked to your profile to <a href="mailto:support@onlycfc.app?subject=ONLYCFC%20Account%20Deletion%20Request">support@onlycfc.app</a> with the subject line <code>ONLYCFC Account Deletion Request</code>. Requests are verified and completed within 7 days.</p>
+    </div>
+
+    <div class="card">
+      <h2>What Data Is Deleted</h2>
+      <ul>
+        <li>Your Firebase Authentication account link for ONLYCFC.</li>
+        <li>Your supporter profile document (<code>users/{uid}</code>), including display name, email, photo URL, and favourite player.</li>
+        <li>All saved article bookmarks (<code>users/{uid}/bookmarks</code>) and liked post records (<code>users/{uid}/likedPosts</code>).</li>
+        <li>Your score predictions (<code>matchPredictions</code>) and player ratings (<code>playerRatings</code>).</li>
+        <li>On-device cached football feeds and app preferences when you uninstall or clear storage.</li>
+      </ul>
+      <p class="meta">Note: Moderation reports or anonymized audit logs strictly needed to enforce community safety rules may be retained without personal account identifiers where permitted by law.</p>
+    </div>
+  </main>
+</body>
+</html>

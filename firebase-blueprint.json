@@ -1,0 +1,366 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated ONLYCFC supporter or administrator profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["fan", "admin"] },
+        "favoritePlayer": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "role", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted administrator directory record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "addedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Saved article bookmark scoped to a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "articleId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "articleId", "title", "category", "savedAt"]
+    },
+    "LikedPostRef": {
+      "title": "LikedPostRef",
+      "description": "User's atomic like marker for a community post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "likedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "likedAt"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Editorial news article, match report, or feature story.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "body": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string", "enum": ["NEWS", "MATCH_REPORT", "FEATURE"] },
+        "featured": { "type": "boolean" },
+        "demoData": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "summary", "body", "category", "featured", "demoData", "visibility", "authorId", "authorName", "publishedAt", "updatedAt"]
+    },
+    "Transfer": {
+      "title": "Transfer",
+      "description": "Chelsea transfer tracker entry distinguishing confirmed deals from rumours.",
+      "type": "object",
+      "properties": {
+        "playerName": { "type": "string" },
+        "position": { "type": "string" },
+        "clubFrom": { "type": "string" },
+        "clubTo": { "type": "string" },
+        "direction": { "type": "string", "enum": ["INCOMING", "OUTGOING"] },
+        "dealType": { "type": "string", "enum": ["PERMANENT", "LOAN"] },
+        "status": { "type": "string", "enum": ["CONFIRMED", "RUMOUR"] },
+        "feeText": { "type": "string" },
+        "sourceName": { "type": "string" },
+        "publishedDateText": { "type": "string" },
+        "summary": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["playerName", "position", "clubFrom", "clubTo", "direction", "dealType", "status", "feeText", "sourceName", "publishedDateText", "summary", "visibility", "demoData", "createdAt", "updatedAt"]
+    },
+    "Poll": {
+      "title": "Poll",
+      "description": "Community fan poll.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string" },
+        "options": { "type": "array" },
+        "optionCounts": { "type": "array" },
+        "totalVotes": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "demoData": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "options", "optionCounts", "totalVotes", "active", "demoData", "visibility", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Vote": {
+      "title": "Vote",
+      "description": "Individual user vote on a poll.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "pollId": { "type": "string" },
+        "selectedIndex": { "type": "integer" },
+        "votedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "pollId", "selectedIndex", "votedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Supporter discussion post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "topicTag": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "likeCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE", "HIDDEN"] },
+        "demoData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "title", "body", "topicTag", "likeCount", "commentCount", "status", "demoData", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Reply on a community post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "body": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "HIDDEN"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "body", "status", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report submitted by a user.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["POST", "COMMENT"] },
+        "targetId": { "type": "string" },
+        "parentPostId": { "type": "string" },
+        "targetSnippet": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "targetSnippet", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Push-ready editorial or matchday alert.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string", "enum": ["MATCHDAY", "TRANSFER", "NEWS", "COMMUNITY"] },
+        "targetRoute": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "demoData": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "category", "targetRoute", "visibility", "demoData", "createdBy", "createdAt"]
+    },
+    "MatchPrediction": {
+      "title": "MatchPrediction",
+      "description": "Fan scoreline prediction for a Chelsea match.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "homeGoals": { "type": "integer" },
+        "awayGoals": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "userId", "userName", "homeGoals", "awayGoals", "visibility", "updatedAt"]
+    },
+    "PlayerRating": {
+      "title": "PlayerRating",
+      "description": "Fan 1-10 rating for a Chelsea player in a match.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "playerId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "userId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "playerId", "playerName", "userId", "rating", "visibility", "updatedAt"]
+    },
+    "EditorialConfig": {
+      "title": "EditorialConfig",
+      "description": "Featured editorial spotlight and Player of the Week configuration.",
+      "type": "object",
+      "properties": {
+        "playerOfTheWeekName": { "type": "string" },
+        "playerOfTheWeekPosition": { "type": "string" },
+        "playerOfTheWeekNumber": { "type": "integer" },
+        "playerOfTheWeekBlurb": { "type": "string" },
+        "playerOfTheWeekRating": { "type": "number" },
+        "featuredArticleId": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "demoData": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["playerOfTheWeekName", "playerOfTheWeekPosition", "playerOfTheWeekNumber", "playerOfTheWeekBlurb", "playerOfTheWeekRating", "featuredArticleId", "visibility", "demoData", "updatedAt"]
+    },
+    "MatchOverride": {
+      "title": "MatchOverride",
+      "description": "Admin-managed match supplement when external API details are unavailable.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "homeTeamName": { "type": "string" },
+        "awayTeamName": { "type": "string" },
+        "competitionName": { "type": "string" },
+        "utcDateIso": { "type": "string" },
+        "status": { "type": "string" },
+        "homeScore": { "type": "integer" },
+        "awayScore": { "type": "integer" },
+        "venue": { "type": "string" },
+        "formationHome": { "type": "string" },
+        "formationAway": { "type": "string" },
+        "lineupSummary": { "type": "string" },
+        "statsSummary": { "type": "string" },
+        "timelineSummary": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "demoData": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "homeTeamName", "awayTeamName", "competitionName", "utcDateIso", "status", "venue", "visibility", "demoData", "updatedAt"]
+    },
+    "PlayerStatOverride": {
+      "title": "PlayerStatOverride",
+      "description": "Admin-managed squad player statistics supplement.",
+      "type": "object",
+      "properties": {
+        "playerId": { "type": "string" },
+        "playerName": { "type": "string" },
+        "shirtNumber": { "type": "integer" },
+        "position": { "type": "string" },
+        "nationality": { "type": "string" },
+        "age": { "type": "integer" },
+        "appearances": { "type": "integer" },
+        "goals": { "type": "integer" },
+        "assists": { "type": "integer" },
+        "cleanSheets": { "type": "integer" },
+        "minutesPlayed": { "type": "integer" },
+        "averageRating": { "type": "number" },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "demoData": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["playerId", "playerName", "shirtNumber", "position", "nationality", "age", "appearances", "goals", "assists", "cleanSheets", "minutesPlayed", "averageRating", "visibility", "demoData", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles isolated by owner UID or admin."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Trusted admin lookup table."
+    },
+    "/users/{userId}/bookmarks/{articleId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "User saved articles."
+    },
+    "/users/{userId}/likedPosts/{postId}": {
+      "schema": { "$ref": "#/entities/LikedPostRef" },
+      "description": "Atomic per-user like markers."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Chelsea news and editorial articles."
+    },
+    "/transfers/{transferId}": {
+      "schema": { "$ref": "#/entities/Transfer" },
+      "description": "Confirmed transfers and rumours."
+    },
+    "/polls/{pollId}": {
+      "schema": { "$ref": "#/entities/Poll" },
+      "description": "Community fan polls."
+    },
+    "/polls/{pollId}/votes/{userId}": {
+      "schema": { "$ref": "#/entities/Vote" },
+      "description": "One vote per user per poll."
+    },
+    "/communityPosts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Supporter community discussion posts."
+    },
+    "/communityPosts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments on a community post."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Moderation reports."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Editorial and matchday alerts."
+    },
+    "/matchPredictions/{predictionId}": {
+      "schema": { "$ref": "#/entities/MatchPrediction" },
+      "description": "Fan scoreline predictions."
+    },
+    "/playerRatings/{ratingId}": {
+      "schema": { "$ref": "#/entities/PlayerRating" },
+      "description": "Fan player match ratings."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/EditorialConfig" },
+      "description": "Featured editorial highlights."
+    },
+    "/matchOverrides/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchOverride" },
+      "description": "Admin-managed match details."
+    },
+    "/playerStatOverrides/{playerId}": {
+      "schema": { "$ref": "#/entities/PlayerStatOverride" },
+      "description": "Admin-managed squad player statistics."
+    }
+  }
+}
